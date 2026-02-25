@@ -5,7 +5,7 @@
 }
 
 <h1>LogIn</h1>
-<form asp-action="Register" class="my-2">
+<form asp-action="LogIn" class="my-2">
     <div class="form-group">
         <label class="control-label">Email</label>
         <input name="email" class="form-control" />
@@ -15,33 +15,28 @@
         <input name="password" class="form-control" />
     </div>
     <div class="form-group">
-        <input type="submit" value="Create" class="btn btn-primary" />
+        <input type="submit" value="Log In" class="btn btn-primary my-2" />
     </div>
 </form>
 
+@if(Model != null){
 <img src="@Model.Imagen" style="width:150px; height:250px;" class="my-2"/>
 
 <div>
-    <h4>Usuario</h4>
+    <h4>@Model.Nombre</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nombre)
+            @Html.DisplayNameFor(model => model.IdUsuario)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nombre)
+                @Html.DisplayFor(model => model.IdUsuario)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Email)
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Imagen)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Imagen)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Salt)
@@ -52,11 +47,12 @@
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Password)
         </dt>
-        <dd class = "col-sm-10">
+            <dd class="col-sm-10 text-break">
             @Html.DisplayFor(model => model.Password)
         </dd>
     </dl>
 </div>
+}
 <div>
     <h1 style="color:red">@ViewData["MENSAJE"]</h1>
 </div>

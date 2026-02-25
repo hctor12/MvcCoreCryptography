@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MvcCoreCryptography.Models
 {
+    [Table("USERS")]
     public class Usuario
     {
         [Key]
